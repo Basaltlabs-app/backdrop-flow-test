@@ -1,0 +1,5 @@
+node_modules/
+# Written by Claude Code when it loads this folder, for your editor. Not part of the theme.
+.claude-plugin/types/
+# Written by the preview steps in README.md.
+scene.svg
