@@ -1,5 +1,5 @@
-// A Backdrop theme for Claude Desktop. Installing changes nothing: run /my-theme to turn the backdrop on and
-// /my-theme off to clear it. The choice is kept, so the next session starts the way you left it.
+// A Backdrop theme for Claude Desktop. Installing changes nothing: run /flow-test to turn the backdrop on and
+// /flow-test off to clear it. The choice is kept, so the next session starts the way you left it.
 //
 // This module only draws. It registers one command, keeps one value (on or off) in its own store, sets the
 // backdrop, and draws the scene from scene.ts when Claude Desktop asks for it.
@@ -10,8 +10,8 @@ import type { Register } from 'claude-code'
 
 import { SCENE } from './scene'
 
-const ID = 'my-theme'
-const TITLE = 'My Theme'
+const ID = 'flow-test'
+const TITLE = 'Flow Test'
 // The backdrop is named, not carried: the engine keeps the name (as `scene` on newer engines, `id` on older ones)
 // and asks this module to draw it through ui.render. Both names are given. glass is the frosted veil over the
 // scene, under the chat: blur in pixels, a tint colour and its opacity from 0 to 1.
@@ -32,7 +32,7 @@ export const register: Register = on => {
 
   // The command name here must be a plain string, not the ID constant: the engine reads it from the source before
   // running anything, and a constant leaves the command unanswered.
-  on('command.run', { command: 'my-theme' }, async ($, e) => {
+  on('command.run', { command: 'flow-test' }, async ($, e) => {
     try {
       if (e.args.trim().toLowerCase() === 'off') {
         await $.store.set(ID, 'off')
@@ -54,6 +54,6 @@ export const register: Register = on => {
     const name = typeof props.scene === 'string' ? props.scene : props.id
     if (e.surface !== 'desktop' || props.plugin !== ID || name !== ID) return next(e)
     const { Svg } = $.ui.resolve(e)
-    return <Svg source={SCENE} alt="A soft glow and slow mist, in dither" />
+    return <Svg source={SCENE} alt="Test scene: a soft glow and slow mist, in dither" />
   })
 }

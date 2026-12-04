@@ -1,7 +1,7 @@
 {
-  "name": "my-theme",
+  "name": "flow-test",
   "version": "0.1.0",
-  "description": "A soft glow and slow mist in ordered dither. A Backdrop theme for Claude Desktop.",
-  "author": { "name": "Your Name" },
+  "description": "TEST ONLY: a test theme for the Backdrop submission flow. Not a real theme.",
+  "author": { "name": "BasaltLabs" },
   "license": "MIT"
 }
